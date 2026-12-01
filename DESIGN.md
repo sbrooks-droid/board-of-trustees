@@ -60,3 +60,17 @@ npm run build      # → dist/  (asset URLs prefixed with /home/board-of-trustee
   Default: dev server only; wait for the go-ahead.
 - After any SFTP publish, **Purge Cache in MyWPEngine** (user does this manually) or logged-out
   visitors see stale HTML pointing at old asset hashes.
+
+
+## RULE — Unified hero height (cross-project, 2026-11-30)
+**Standing rule (user-mandated): every project in this folder uses exactly ONE shared hero-section height at any given viewport.** Do not let a page's hero drift to its own height.
+
+| Band | Height | Reference values |
+|---|---|---|
+| ≥1180px wide | `calc(clamp(3rem,7vh,5.5rem) + 40px + 1.12*clamp(2rem,3.8vw,3.4rem) + clamp(2rem,5vh,4rem) + 620px * min(calc((100vw - 112px)/1408px), max(calc(100vw/2400px), calc(100vh/1500px))) + 64px)` | **672px @1440×950 · 585px @1280×800** |
+| 900–1179px wide | `clamp(460px, 62vh, 720px)` | **496px @1100×800 · 558px @1179×900** |
+| <900px (mobile) | content-driven | — |
+
+- The ≥1180 formula is the "FA treatment" full-bleed height (Apply & Engage composition + former header band). Find this project's block by searching `UNIFIED HERO HEIGHT (2026-11-30 rule)` in `src/design.css`.
+- Projects with tall hero copy stacks (Lower/Middle/Upper School, Fine Arts schedule heroes) additionally tighten vertical rhythm inside the same 900–1179px media block so content always fits — keep both rules together when editing.
+- Exceptions: `newfhhome` (the Homepage — excluded from cross-project rules by the user), `VirtualEvents-old` (legacy archive). financial-aid & student-success intentionally let the hero video overhang into the section below (`--us-overhang`) — that is design, not a height violation.

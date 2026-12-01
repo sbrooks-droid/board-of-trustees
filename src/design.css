@@ -597,6 +597,11 @@ body {
   }
 }
 
+/* UNIFIED HERO HEIGHT (2026-11-30 rule): mid-range band = FA/SS standard. */
+@media (min-width: 900px) and (max-width: 1179px) {
+  .us-hero { height: clamp(460px, 62vh, 720px); }
+}
+
 /* ============================================================
    FA ALIGNMENT OVERRIDE (user request 2026-11-17)
    The ported VC hero uses a doubled-edge left inset, but every content
