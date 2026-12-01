@@ -41,7 +41,7 @@ const FEATURED_CARDS: FeaturedCard[] = [
     img: 'https://imaginewhatspossible.org/wp-content/uploads/2026/10/iwp-ep13-featuredimage.jpg',
     href: 'https://imaginewhatspossible.org/home/',
     /* White SVG logo replaces the text label, top-left of the card (user request) */
-    logo: 'https://imaginewhatspossible.org/wp-content/uploads/2026/01/Podcast-Art_White.svg',
+    logo: 'https://www.flinthill.org/wp-content/uploads/2026/12/Podcast-Favicon.png',
     tone: 'tone-blue',
   },
   {
@@ -49,7 +49,7 @@ const FEATURED_CARDS: FeaturedCard[] = [
     img: 'https://futures.flinthill.org/wp-content/uploads/2026/10/Tyson-Zhang-for-article-banner.jpg',
     href: 'https://futures.flinthill.org/peacecorps-coffee-crayfish-community/',
     /* Logo replaces the text label, top-left of the card (same treatment as podcast) */
-    logo: 'https://futures.flinthill.org/wp-content/uploads/2019/11/Alumni-Site-Logo2-768x128.png',
+    logo: 'https://www.flinthill.org/wp-content/uploads/2026/12/Futures-Favicon.png',
     tone: 'tone-green',
   },
 ];
@@ -61,6 +61,8 @@ const HIGHLIGHTS_CARD = {
   href: 'https://www.flinthill.org/blog/clubs-at-flint-hill-how-a-vision-statement-actually-lives-in-the-hallways/',
   labelA: 'Husky',
   labelB: 'Highlights',
+  /* Image logo replaces the text label, top-left of the card (user request 2026-12-01) */
+  logo: 'https://www.flinthill.org/wp-content/uploads/2026/12/Husky-Highlights.png',
   tone: 'tone-white',
 };
 
@@ -406,7 +408,11 @@ export const Header: React.FC = () => {
             {...linkProps(HIGHLIGHTS_CARD.href)}
           >
             <img src={HIGHLIGHTS_CARD.img} alt="" loading="lazy" />
-            <span className="fhs-menu-dock-card-label fhs-hh">{HIGHLIGHTS_CARD.labelA} <span>{HIGHLIGHTS_CARD.labelB}</span></span>
+            {HIGHLIGHTS_CARD.logo ? (
+              <img className="fhs-menu-dock-card-logo" src={HIGHLIGHTS_CARD.logo} alt="" loading="lazy" />
+            ) : (
+              <span className="fhs-menu-dock-card-label fhs-hh">{HIGHLIGHTS_CARD.labelA} <span>{HIGHLIGHTS_CARD.labelB}</span></span>
+            )}
             <span>{HIGHLIGHTS_CARD.title}</span>
           </a>
 
