@@ -62,15 +62,15 @@ npm run build      # → dist/  (asset URLs prefixed with /home/board-of-trustee
   visitors see stale HTML pointing at old asset hashes.
 
 
-## RULE — Unified hero height (cross-project, 2026-11-30)
+## RULE — Unified hero height (cross-project, locked 2026-12-01)
 **Standing rule (user-mandated): every project in this folder uses exactly ONE shared hero-section height at any given viewport.** Do not let a page's hero drift to its own height.
 
 | Band | Height | Reference values |
 |---|---|---|
-| ≥1180px wide | `calc(clamp(3rem,7vh,5.5rem) + 40px + 1.12*clamp(2rem,3.8vw,3.4rem) + clamp(2rem,5vh,4rem) + 620px * min(calc((100vw - 112px)/1408px), max(calc(100vw/2400px), calc(100vh/1500px))) + 64px)` | **672px @1440×950 · 585px @1280×800** |
-| 900–1179px wide | `clamp(460px, 62vh, 720px)` | **496px @1100×800 · 558px @1179×900** |
+| ≥900px wide (all desktop) | `clamp(620px, 72vh, 860px)` — **LOCKED: one vh-based value on every page** | **648px @1456×900 · 684px @1456×950 · floor 620px when window height < ~860px · cap 860px above ~1195px** |
 | <900px (mobile) | content-driven | — |
 
-- The ≥1180 formula is the "FA treatment" full-bleed height (Apply & Engage composition + former header band). Find this project's block by searching `UNIFIED HERO HEIGHT (2026-11-30 rule)` in `src/design.css`.
-- Projects with tall hero copy stacks (Lower/Middle/Upper School, Fine Arts schedule heroes) additionally tighten vertical rhythm inside the same 900–1179px media block so content always fits — keep both rules together when editing.
+- The hero is locked to a single vh percentage (**72vh**) so it can never drift per page or with window width. Safety rails only: the **620px floor** keeps tall copy stacks (LS/MS/US/Fine Arts schedules, CE/BoT paragraphs) from clipping in short windows; the **860px cap** stops ultra-tall viewports producing an oversized navy field.
+- Both media blocks in this project's `src/design.css` (`@media (min-width: 1180px)` and `@media (min-width: 900px) and (max-width: 1179px)`) must carry the identical value — search for `LOCKED hero height`.
+- Projects with tall hero copy stacks additionally tighten vertical rhythm inside their media blocks so content always fits within the locked box — keep both rules together when editing.
 - Exceptions: `newfhhome` (the Homepage — excluded from cross-project rules by the user), `VirtualEvents-old` (legacy archive). financial-aid & student-success intentionally let the hero video overhang into the section below (`--us-overhang`) — that is design, not a height violation.

@@ -569,13 +569,7 @@ body {
     --us-pad-bottom: 0;
     padding-top: 0;
     padding-bottom: 0;
-    height: calc(
-      clamp(3rem, 7vh, 5.5rem) + 40px /* AE pad-top (base + fixed-menu clearance) */
-      + 1.12 * clamp(2rem, 3.8vw, 3.4rem) /* AE title: .fh-title lh 1.12 × its font-size */
-      + clamp(2rem, 5vh, 4rem) /* AE title margin-bottom */
-      + 620px * min(calc((100vw - 112px) / 1408px), max(calc(100vw / 2400px), calc(100vh / 1500px))) /* AE composition box */
-      + 64px /* former .us-header-band — now part of the hero so the glass menu overlays the photo (user request) */
-    );
+    height: clamp(620px, 72vh, 860px); /* LOCKED hero height — identical on every page (2026-12-01 rule: one vh-based value for all desktop widths) */
   }
 
   /* VERTICAL CENTERING FIX (user report @1180): the 64px .us-header-band above
@@ -592,14 +586,14 @@ body {
     /* Band removed → hero starts under the fixed header. Equal padding keeps
        the text dead-center in the visible field AND clears the ~90px bar:
        top = clamp+32 (old band 64 + old pad clamp-32 — same page position). */
-    padding-top: calc(clamp(4rem, 9vh, 7rem) + 32px);
-    padding-bottom: calc(clamp(4rem, 9vh, 7rem) + 32px);
+    padding-top: clamp(3.5rem, 8vh, 6rem);
+    padding-bottom: clamp(3.5rem, 8vh, 6rem);
   }
 }
 
 /* UNIFIED HERO HEIGHT (2026-11-30 rule): mid-range band = FA/SS standard. */
 @media (min-width: 900px) and (max-width: 1179px) {
-  .us-hero { height: clamp(460px, 62vh, 720px); }
+  .us-hero { height: clamp(620px, 72vh, 860px); }
 }
 
 /* ============================================================
