@@ -395,7 +395,7 @@ body {
 .us-name {
   margin: clamp(1.75rem, 3.5vh, 2.75rem) 0 0;
   font-family: var(--cursive);
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(2.9rem, 4.8vw, 4.5rem);
   line-height: 1;
 }
