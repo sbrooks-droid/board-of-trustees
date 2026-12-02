@@ -13,7 +13,7 @@ const UTILITY_LINKS: NavLink[] = [
   { label: 'Flint Hill Futures', href: 'https://futures.flinthill.org' },
   { label: 'Podcast', href: 'https://imaginewhatspossible.org' },
   { label: 'Summer on the Hill', href: 'https://flinthillstg.wpenginepowered.com/summer-on-the-hill/' },
-  { label: 'Give', href: 'https://www.givecampus.com/s/988x8i' },
+  { label: 'Give', href: 'https://www.givecampus.com/s/ec5rka' }, /* new give page — user request 2026-12-02 */
 ];
 
 // Lookup helper for CTA links / remaining links
@@ -250,12 +250,15 @@ export const Header: React.FC = () => {
 
           {/* Right group: quick links (left of search) | search | summer/husky (menu-open only) | burger */}
           <div className="fhs-site-header-right">
+            {/* Quick links — order + Give per user request 2026-12-02 */}
             <nav className="fhs-site-header-quick" aria-label="Quick links">
-              <a href={utilLink('Apply Now').href} {...linkProps(utilLink('Apply Now').href)}>Apply Now</a>
+              <a href={utilLink('Request Info').href} {...linkProps(utilLink('Request Info').href)}>Request Info</a>
               <span className="fhs-quick-divider" aria-hidden="true" />
               <a href={utilLink('Visit Campus').href} {...linkProps(utilLink('Visit Campus').href)}>Visit Campus</a>
               <span className="fhs-quick-divider" aria-hidden="true" />
-              <a href={utilLink('Request Info').href} {...linkProps(utilLink('Request Info').href)}>Request Info</a>
+              <a href={utilLink('Apply Now').href} {...linkProps(utilLink('Apply Now').href)}>Apply Now</a>
+              <span className="fhs-quick-divider" aria-hidden="true" />
+              <a href={utilLink('Give').href} {...linkProps(utilLink('Give').href)}>Give</a>
             </nav>
 
             <a className="fhs-site-header-search" href={SEARCH_URL} {...linkProps(SEARCH_URL)} aria-label="Search">
@@ -433,8 +436,9 @@ export const Header: React.FC = () => {
             <span className="fhs-menu-dock-divider" aria-hidden="true" />
 
             <div className="fhs-menu-dock-links">
-              {/* Mobile only (this list is hidden on desktop): quick links moved here, above Flint Hill Futures */}
-              {['Apply Now', 'Visit Campus', 'Request Info'].map((label) => (
+              {/* Mobile only (this list is hidden on desktop): quick links moved here, above Flint Hill Futures.
+                  Order + Give per user request 2026-12-02 (Give no longer rendered at the bottom of this dock). */}
+              {['Request Info', 'Visit Campus', 'Apply Now', 'Give'].map((label) => (
                 <a key={label} href={utilLink(label).href} {...linkProps(utilLink(label).href)}>
                   {label}
                 </a>
@@ -444,9 +448,6 @@ export const Header: React.FC = () => {
                   {label}
                 </a>
               ))}
-              <a href={utilLink('Give').href} {...linkProps(utilLink('Give').href)}>
-                Give
-              </a>
             </div>
 
           </nav>
