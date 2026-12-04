@@ -2453,12 +2453,13 @@ ae-composition .us-grade { font-size: 3.79cqw; }
    BOARD OF TRUSTEES — page-specific styles (2026-11-17)
    Recreation of https://www.flinthill.org/board-of-trustees/ on the shared
    design system above. Sections:
-     .bot-chair    — The Board Chair quote + circular headshot (white field)
-     .bot-meet     — Meet the Board grid, 22 trustee cards (mist field)
-     .bot-emeritus — Chairman Emeritus + Trustees Emeriti (gray field)
-     .bot-chairs   — Board Chairs timeline (white field)
-     .bot-comm     — Board Committees accordion on navy
-                     (reuses the .us-belong__* row machinery above)
+     .bot-chair    — The Board Chair statement, full width (white field)
+     .bot-shape*   — Shaping Flint Hill's Future accordion + photos (blue field)
+     .bot-meet     — Meet Our Board: profile panel + thumbnail grid (#efefef)
+     .bot-comm     — Board Committees in our FAQ format (.bot-faq*,
+                     navy accents; ported from student-success's .sst-faq*)
+     .bot-legacy   — Chairman Emeritus / Trustees Emeriti / Board Chairs,
+                     two-column mockup layout (user request 2026-12-04)
    ============================================================ */
 
 /* ---------- THE BOARD CHAIR — quote left, circular headshot right ---------- */
@@ -2469,9 +2470,8 @@ ae-composition .us-grade { font-size: 3.79cqw; }
     are uncapped so text starts exactly at the home edge on all widths.
     ============================================================ */
 .bot-chair,
+.bot-shape,
 .bot-meet,
-.bot-emeritus,
-.bot-chairs,
 .bot-comm {
   padding-left: var(--fh-home-edge);
   padding-right: var(--fh-home-edge);
@@ -2486,16 +2486,17 @@ ae-composition .us-grade { font-size: 3.79cqw; }
 .bot-chair { background: #ffffff; }
 .bot-chair__grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  /* Single column — headshot removed for now (user request 2026-12-04); quote runs full width */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 4.5vw, 4.5rem);
   align-items: center;
 }
 .bot-chair__quote {
   margin: clamp(1.5rem, 3vh, 2.25rem) 0 0;
-  max-width: 62ch;
-  font-size: clamp(1.3rem, 1.9vw, 1.85rem);
-  line-height: 1.5;
-  letter-spacing: .01em;
+  /* Full width — no ch cap (user request 2026-12-04) */
+  font-size: var(--fh-body-size); /* body copy size (user request 2026-12-04) */
+  line-height: var(--fh-body-lh);
+  letter-spacing: var(--fh-body-tracking);
   color: var(--ink);
 }
 .bot-chair__attr {
@@ -2504,15 +2505,9 @@ ae-composition .us-grade { font-size: 3.79cqw; }
   gap: clamp(.9rem, 1.4vw, 1.25rem);
   margin-top: clamp(1.75rem, 3vh, 2.5rem);
 }
-.bot-chair__attr::before {
-  content: "";
-  align-self: center;
-  width: clamp(40px, 5vw, 64px);
-  height: 3px;
-  background: var(--emerald);
-}
-.bot-chair__name { font-weight: 700; color: var(--navy); font-size: clamp(1.05rem, 1.3vw, 1.25rem); }
-.bot-chair__role { color: var(--slate); font-size: clamp(.95rem, 1.1vw, 1.1rem); }
+/* Green eyebrow bar removed (user request 2026-12-04); name + role at body copy size */
+.bot-chair__name { font-weight: 700; color: var(--navy); font-size: var(--fh-body-size); }
+.bot-chair__role { color: var(--slate); font-size: var(--fh-body-size); }
 
 .bot-chair__photo-wrap {
   display: flex;
@@ -2533,8 +2528,150 @@ ae-composition .us-grade { font-size: 3.79cqw; }
   .bot-chair__photo { width: clamp(200px, 58vw, 260px); }
 }
 
+/* ============================================================
+   SHAPING FLINT HILL'S FUTURE — vertical accordion + photo crossfade.
+   Ported 1:1 from Upper School's "A Pathway to Challenge, Independence,
+   and Purpose" section (E:\UpperSchool\src\design.css .us-belong*), classes
+   re-prefixed bot-shape*. Blue field #0066a6 like the US original — this
+   project has NO --blue var, so the color is literal.
+   ============================================================ */
+.bot-shape { padding: 0; background: #0066a6; }
+.bot-shape__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /* image = half the section */
+  gap: 0;
+  align-items: stretch;
+}
+/* Text column — same insets as US's .us-belong__col (home-edge left, small right before photo) */
+.bot-shape__col {
+  width: 100%;
+  max-width: var(--fh-content-max);
+  margin-inline: auto;
+  padding-top: clamp(4rem, 8vh, 6.5rem);
+  padding-bottom: clamp(4rem, 8vh, 6.5rem);
+  padding-left: var(--fh-home-edge);
+  padding-right: clamp(1.5rem, 3vw, 4rem);
+}
+/* Title — same spec as US's belong title, white on the blue field */
+.bot-shape .fh-title { font-size: clamp(1.9rem, 3vw, 3rem); font-weight: 700; color: #ffffff; }
+
+.bot-shape__photo {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  align-self: stretch; /* fill the section's FULL height — no white gaps */
+  box-shadow: none;
+}
+/* Crossfade stack — default photo + one per accordion item.
+   On change the incoming image fades in sliding from the RIGHT (US behavior). */
+.bot-shape__photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transform: translateX(4%);
+  transition: opacity .5s ease, transform .65s cubic-bezier(.22, .61, .36, 1);
+}
+.bot-shape__photo img.is-active {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (max-width: 899px) {
+  .bot-shape__grid { grid-template-columns: minmax(0, 1fr); }
+  .bot-shape__photo { order: 2; min-height: 0; aspect-ratio: 16 / 10; }
+}
+
+/* Accordion — white circle +/− icons (blue bars read as cutouts), hairline rows,
+   smooth open/close. Identical machinery to US's .us-belong accordion. */
+.bot-shape__acc {
+  margin-top: clamp(1.75rem, 3vh, 2.5rem);
+}
+/* Vertical connector line through the +/− circles — solid white in ALL states */
+.bot-shape__item { position: relative; }
+.bot-shape__item::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(24px, 2.6vw, 30px) / 2 - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffffff;
+}
+/* Trim the ends so the line starts/ends at the first & last circle centers */
+.bot-shape__item:first-child::before {
+  top: calc(clamp(.95rem, 1.9vh, 1.3rem) + clamp(24px, 2.6vw, 30px) / 2);
+}
+.bot-shape__item:last-child::before {
+  bottom: calc(clamp(.95rem, 1.9vh, 1.3rem) + clamp(24px, 2.6vw, 30px) / 2);
+}
+/* Last item open: let its line run down through the panel */
+.bot-shape__item:last-child.is-open::before { bottom: 0; }
+.bot-shape__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(.8rem, 1.2vw, 1.1rem);
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: clamp(.95rem, 1.9vh, 1.3rem) 0;
+  text-align: left;
+  font-family: var(--sans);
+}
+.bot-shape__icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(24px, 2.6vw, 30px);
+  height: clamp(24px, 2.6vw, 30px);
+  border-radius: 50%;
+  background: #ffffff;
+}
+/* plus = two bars; open → vertical bar fades out, leaving a minus.
+   Bars are the section blue so they read as cutouts in the white circle */
+.bot-shape__icon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46%;
+  height: 2px;
+  background: #0066a6;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+.bot-shape__icon i:nth-child(2) { transform: translate(-50%, -50%) rotate(90deg); transition: opacity .2s ease; }
+.bot-shape__item.is-open .bot-shape__icon i:nth-child(2) { opacity: 0; }
+
+.bot-shape__title {
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  color: #ffffff; /* white on the blue field — plus→minus swap carries the active cue */
+}
+
+/* Smooth height animation via the grid-rows trick (no JS measuring) */
+.bot-shape__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .32s ease;
+}
+.bot-shape__item.is-open .bot-shape__panel { grid-template-rows: 1fr; }
+.bot-shape__body { overflow: hidden; min-height: 0; }
+.bot-shape__body p {
+  margin: 0 0 clamp(1rem, 2vh, 1.4rem) calc(clamp(24px, 2.6vw, 30px) + clamp(.8rem, 1.2vw, 1.1rem));
+  max-width: 58ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  line-height: 1.65;
+  color: #ffffff; /* white on the blue field */
+}
+
 /* ---------- MEET THE BOARD — trustee card grid ---------- */
-.bot-meet { background: #fefefe; /* user request 2026-11-17: was var(--mist) */ }
+.bot-meet { background: #efefef; /* light gray (user request 2026-12-04) */ }
 .bot-grid {
   margin-top: clamp(1.75rem, 3vh, 2.5rem);
   display: grid;
@@ -2590,102 +2727,301 @@ ae-composition .us-grade { font-size: 3.79cqw; }
   color: var(--ink);
 }
 
-/* ---------- CHAIRMAN EMERITUS + TRUSTEES EMERITI (gray field) ---------- */
-.bot-emeritus { background: var(--gray); }
-.bot-emeritus__block + .bot-emeritus__block {
-  margin-top: clamp(2rem, 4vh, 3rem);
-  padding-top: clamp(1.75rem, 3.5vh, 2.5rem);
-  border-top: 1px solid rgba(0, 73, 124, .25); /* hairline divider (tuition-table language) */
+/* ---------- MEET OUR BOARD — active profile panel + thumb grid (user request 2026-12-04, mockup) ----------
+   Name = brand blue uppercase bold; info lines at body size; square photo right.
+   Thumb grid sits under a thin blue divider line. NOTE: this project has no
+   --blue CSS var — use the literal hex #0066a6 (see handoff note). */
+.bot-profile {
+  margin-top: clamp(1.75rem, 3vh, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .62fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
 }
-.bot-emeritus__name-lg {
-  margin: clamp(.9rem, 1.8vh, 1.3rem) 0 0;
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  line-height: 1.4;
+.bot-profile__name {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  line-height: 1.15;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  color: #0066a6; /* brand blue */
+}
+.bot-profile__roles {
+  margin-top: clamp(.9rem, 1.8vh, 1.25rem);
+  display: grid;
+  gap: .3rem;
+  font-size: var(--fh-body-size);
+  line-height: 1.45;
+  color: var(--slate);
+}
+.bot-profile__parent {
+  margin-top: .8rem;
+  font-size: var(--fh-body-size);
+  line-height: 1.45;
+  font-weight: 600;
+  color: #0066a6; /* brand blue, matches old card parent color intent */
+}
+.bot-profile__employer {
+  margin-top: .35rem;
+  font-size: var(--fh-body-size);
+  line-height: 1.45;
+  font-weight: 600;
   color: var(--ink);
 }
-.bot-emeritus__list {
-  margin-top: clamp(.9rem, 1.8vh, 1.3rem);
+.bot-profile__bio {
+  margin-top: clamp(1rem, 2vh, 1.4rem);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: .45rem clamp(1.5rem, 3vw, 3rem);
-}
-.bot-emeritus__list span {
-  font-size: clamp(.98rem, 1.1vw, 1.1rem);
-  line-height: 1.6;
+  gap: .9rem;
+  max-width: 68ch;
+  font-size: var(--fh-body-size);
+  line-height: 1.55;
   color: var(--slate);
 }
-
-/* ---------- BOARD CHAIRS — timeline row (white field) ---------- */
-.bot-chairs { background: #ffffff; }
-.bot-chairs__row {
-  margin-top: clamp(2rem, 4vh, 3rem);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-}
-.bot-chair-item {
-  border-top: 3px solid rgba(0, 73, 124, .22);
-  padding-top: clamp(.9rem, 1.6vh, 1.2rem);
-  display: flex;
-  flex-direction: column;
-  gap: .55rem;
-}
-.bot-chair-item.is-current { border-top-color: var(--emerald); }
-.bot-chair-item__name {
-  font-weight: 700;
-  color: var(--navy);
-  font-size: clamp(1.02rem, 1.3vw, 1.25rem);
-  line-height: 1.3;
-}
-.bot-chair-item__years {
-  font-weight: 800;
-  letter-spacing: -.01em;
-  color: var(--slate);
-  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
-  line-height: 1;
-}
-.bot-chair-item.is-current .bot-chair-item__years { color: var(--emerald); }
-
-/* ---------- BOARD COMMITTEES — navy field accordion.
-   Reuses the .us-belong__* row machinery (white +/− circles, connector line,
-   grid-rows open/close) — those classes are self-contained and read correctly
-   on any dark field. ---------- */
-.bot-comm { background: var(--navy); }
-.bot-comm .fh-title {
-  font-size: clamp(1.9rem, 3vw, 3rem);
-  font-weight: 700;
-  color: #ffffff;
-}
-.bot-comm__acc { margin-top: clamp(1.5rem, 3vh, 2.25rem); max-width: min(1100px, 100%); }
-
-/* Committee placeholder photos — random picsum.photos images (seeded per
-   committee so they're stable across reloads). Text left / photo right inside
-   the expanded panel; square corners per design language. Swap for real
-   committee photos later. */
-.bot-comm__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(230px, 28vw, 360px);
-  gap: clamp(1.5rem, 3vw, 2.75rem);
-  align-items: center;
-  padding-bottom: clamp(1rem, 2vh, 1.4rem); /* breathing room before the row closes */
-}
-.bot-comm__row > p { margin-bottom: 0; }
-.bot-comm__photo {
+.bot-profile__photo { margin: 0; }
+.bot-profile__photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
-}@media (max-width: 899px) {
-  .bot-comm__row { grid-template-columns: minmax(0, 1fr); }
+  box-shadow: 0 3px 12px rgba(21, 42, 59, .18);
+}
+
+/* Thumbnail grid — thin blue divider on top (mockup), ~6 across desktop */
+.bot-thumbs {
+  margin-top: clamp(1.75rem, 3vh, 2.5rem);
+  padding-top: clamp(1.25rem, 2.4vh, 1.9rem);
+  border-top: 2px solid #0066a6;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(.7rem, 1.2vw, 1.1rem);
+}
+.bot-thumb {
+  padding: 0;
+  border: 3px solid transparent;
+  background: none;
+  cursor: pointer;
+  display: block;
+  position: relative; /* anchors the name overlay */
+  transition: transform .18s ease;
+}
+.bot-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+/* Hover = grow a tad (user request 2026-12-04) — no color/opacity overlay */
+.bot-thumb:hover { transform: scale(1.04); }
+/* Name overlaid at the bottom of the photo (user request 2026-12-04):
+   white, same size as the meet-the-team member names (.st-reveal__name /
+   .at-reveal__name on student-success / apply-engage / collegeadvising). */
+.bot-thumb__name {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1.6rem .55rem .5rem;
+  background: linear-gradient(to top, rgba(21, 42, 59, .78), rgba(21, 42, 59, 0));
+  font-size: clamp(1.4rem, 1.8vw, 1.75rem);
+  line-height: .95;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: left; /* user request 2026-12-04: left align over the photo */
+}
+.bot-thumb.is-active { border-color: #0066a6; }
+
+@media (max-width: 1199px) {
+  .bot-thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .bot-profile { grid-template-columns: 1fr; }
+  .bot-profile__photo { order: -1; max-width: 320px; }
+  .bot-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- CHAIRMAN EMERITUS / TRUSTEES EMERITI / BOARD CHAIRS — mockup layout (user request 2026-12-04) ----------
+   Two-column full-bleed split: left = blue field with the Design8 photo showing
+   through faintly, Trustees Emeriti + Board Chairs lists in white; right =
+   full-height Design7 photo with a green "Chairman Emeritus" box top-right.
+   Same full-bleed pattern as .bot-shape (padding: 0 over .fh-section). */
+.bot-legacy { padding: 0; background: #0066a6; }
+.bot-legacy__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); /* left ~55% / right ~45% per mockup */
+  gap: 0;
+  align-items: stretch;
+}
+/* Left column — blue over the Design8 photo (shows through faintly), same vertical rhythm as .bot-shape__col */
+.bot-legacy__left {
+  padding: clamp(4rem, 8vh, 6.5rem) var(--fh-home-edge);
+  background:
+    linear-gradient(rgba(0, 102, 166, .82), rgba(0, 102, 166, .82)),
+    url('https://www.flinthill.org/wp-content/uploads/2026/12/2026-Website-Design8.avif') center / cover no-repeat;
+}
+.bot-legacy__title {
+  margin: 0 0 clamp(.9rem, 1.8vh, 1.3rem);
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.bot-legacy__title--chairs { margin-top: clamp(2rem, 4vh, 3rem); }
+.bot-legacy__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .55rem;
+}
+.bot-legacy__list li,
+.bot-legacy__chairs p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem); /* normal body size — matches .bot-faq-box / .bot-shape__body */
+  line-height: 1.6;
+  color: #ffffff;
+}
+.bot-legacy__chairs { display: grid; gap: .55rem; }
+/* Right column — full-height photo + green Chairman Emeritus box top-right */
+.bot-legacy__right {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(480px, 62vh, 720px);
+}
+.bot-legacy__right img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.bot-legacy__chair-box {
+  position: absolute;
+  top: 0;   /* flush to the corner of the photo half (user reference image 2026-12-04) */
+  left: 0;
+  background: rgba(0, 147, 87, .8); /* emerald with transparency (user request 2026-12-04) */
+  padding: clamp(1.1rem, 2vh, 1.6rem) clamp(1.4rem, 2.4vw, 2.2rem);
+}
+.bot-legacy__label {
+  display: block;
+  margin-bottom: .4rem;
+  font-size: clamp(.95rem, 1.2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.bot-legacy__chair-box p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem); /* body copy size (user request 2026-12-04) */
+  line-height: 1.5;
+  color: #ffffff;
+}
+@media (max-width: 899px) {
+  .bot-legacy__grid { grid-template-columns: minmax(0, 1fr); }
+  .bot-legacy__right { min-height: 460px; }
+}
+
+/* ---------- BOARD COMMITTEES — FAQ format (user request 2026-12-04).
+   Ported from student-success's .sst-faq* (same font sizes, row metrics,
+   plus glyph, grid-rows open/close) with NAVY in place of the green accents.
+   Old navy-field vertical accordion + picsum photos removed per user request. ---------- */
+.bot-comm { background: #ffffff; /* white field (user request 2026-12-04) */ }
+/* Title — same scale as this page's other section titles (kept from 2026-12-04 tuning) */
+.bot-comm .fh-title {
+  max-width: none;
+  text-align: left;
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  line-height: 1.12;
+  color: #0066a6; /* matches "Meet Our Board of Trustees" */
+}
+.bot-faq__list { margin-top: clamp(1rem, 2vh, 1.5rem); }
+
+/* Question rows — our FAQ metrics (.sst-faq-item / .sst-faq-head) */
+.bot-faq-item { border-bottom: 1px solid rgba(0, 73, 124, 0.35); }
+.bot-faq-head {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.8rem, 1.6vw, 1.5rem);
+  width: 100%;
+  margin: 0;
+  padding: clamp(1rem, 2vh, 1.35rem) 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--sans);
+}
+.bot-faq-head:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+/* Question — our FAQ size (.sst-faq-q), navy per user request (green → navy) */
+.bot-faq-q {
+  font-size: clamp(1rem, 1.65vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  color: var(--navy);
+}
+
+/* Plus glyph — our FAQ icon (.sst-faq-icon), navy throughout */
+.bot-faq-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(24px, 2.6vw, 30px);
+  height: clamp(24px, 2.6vw, 30px);
+}
+.bot-faq-icon i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58%;
+  height: 2.5px;
+  background: var(--navy);
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+}
+.bot-faq-icon i:nth-child(2) { transform: translate(-50%, -50%) rotate(90deg); transition: opacity .2s ease, background .25s ease; }
+.bot-faq-item.is-open .bot-faq-icon i:nth-child(2) { opacity: 0; } /* plus → minus */
+
+/* Panel — smooth height via the grid-rows trick (same as our FAQs) */
+.bot-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .32s ease;
+}
+.bot-faq-item.is-open .bot-faq-panel { grid-template-rows: 1fr; }
+.bot-faq-body { overflow: hidden; min-height: 0; }
+
+/* Answer box — our FAQ answer (.sst-faq-box): mist fill + navy left accent */
+.bot-faq-box {
+  margin: 0 0 clamp(1rem, 2vh, 1.4rem);
+  padding: clamp(.9rem, 1.8vh, 1.3rem) clamp(1rem, 2vw, 1.6rem);
+  background: var(--mist); /* #efefef — visible on the white field */
+  border-left: 3px solid var(--navy);
+}
+.bot-faq-box p {
+  margin: 0;
+  max-width: none; /* extend answers to full width */
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem); /* body copy size — matches our FAQs */
+  line-height: 1.65;
+  color: var(--ink);
 }
 
 /* "Meet the Board of Trustees" + "Board Chairs" titles — SAME size/weight as
    the hero title (.us-hero__col-a > .fh-title): clamp(2rem, 3.8vw, 3.4rem) @ 700.
-   (user request 2026-11-17; line-height 1.12 + letter-spacing inherit from .fh-title) */
+   (user request 2026-11-17; line-height 1.12 + letter-spacing inherit from .fh-title)
+   "A Message From Our Board Chair" joined this group 2026-12-04 (must match hero title). */
 .bot-meet .fh-title,
-.bot-chairs .fh-title {
+.bot-chairs .fh-title,
+.bot-chair .fh-title {
   font-size: clamp(2rem, 3.8vw, 3.4rem);
   font-weight: 700;
 }
+.bot-chair .fh-title,
+.bot-meet .fh-title { color: #0066a6; } /* brand blue — both match "A Message From Our Board Chair" (user request 2026-12-04) */
+
+/* NAIS intro line — body copy size, full width (user request 2026-12-04); small top gap so it doesn't hug the title */
+.bot-meet__intro { margin-top: clamp(.75rem, 1.5vh, 1.25rem); }

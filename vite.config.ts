@@ -10,4 +10,7 @@ export default defineConfig({
   // so asset URLs must include that full folder. Dev stays at localhost:3103.
   base: process.env.NODE_ENV === 'production' ? '/home/board-of-trustees/' : './',
   plugins: [react()],
+  server: {
+    allowedHosts: true, // allow cloudflared quick-tunnel hostnames (same as student-success)
+  },
 });
