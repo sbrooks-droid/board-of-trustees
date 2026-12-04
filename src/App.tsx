@@ -272,7 +272,7 @@ const App: React.FC = () => {
       </section>
 
       {/* ============ 3. MEET OUR BOARD OF TRUSTEES — profile panel + thumb grid (user request 2026-12-04, mockup) ============ */}
-      <section className="fh-section bot-meet">
+      <section className="fh-section bot-meet" id="bot-meet">
         <div className="fh-inner">
           <h2 className="fh-title">Meet Our Board of Trustees</h2>
           {/* Body copy size + full width (user request 2026-12-04; was .fh-subtitle) */}
@@ -308,7 +308,11 @@ const App: React.FC = () => {
                 key={t.name}
                 type="button"
                 className={`bot-thumb${i === activeIdx ? ' is-active' : ''}`}
-                onClick={() => setActiveIdx(i)}
+                onClick={() => {
+                  setActiveIdx(i);
+                  // Pop back up so the profile panel update is visible (user request 2026-12-04)
+                  document.getElementById('bot-meet')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
                 aria-label={`View ${t.name}`}
               >
                 <img src={t.img} alt="" loading="lazy" />
